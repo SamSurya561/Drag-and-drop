@@ -1,4 +1,4 @@
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { Textarea } from "@/components/ui/textarea";
 
 export function CodeView() {
   const codeSnippet = `
@@ -17,11 +17,10 @@ export function CodeView() {
 
   return (
     <div className="flex-1 overflow-hidden">
-      <ScrollArea className="h-full">
-        <pre className="h-full w-full bg-[#0D1117] p-4 text-sm text-white font-code">
-          <code>{codeSnippet}</code>
-        </pre>
-      </ScrollArea>
+      <Textarea 
+        defaultValue={codeSnippet}
+        className="h-full w-full resize-none border-0 bg-[#0D1117] p-4 font-code text-sm text-white focus-visible:ring-0 focus-visible:ring-offset-0"
+      />
     </div>
   );
 }

@@ -21,12 +21,16 @@ export default function BuilderPage() {
             <ComponentSidebar />
             <main className="flex flex-1 flex-col overflow-x-hidden">
               <Canvas />
-              <BottomPanel />
             </main>
             <PropertiesPanel />
           </>
         )}
-        {activeTab === 'code' && <CodeView />}
+        {activeTab === 'code' && (
+          <div className="flex h-full w-full flex-col">
+            <CodeView />
+            <BottomPanel />
+          </div>
+        )}
         {activeTab === 'preview' && <PreviewView />}
       </div>
     </div>
