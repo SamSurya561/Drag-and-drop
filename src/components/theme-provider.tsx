@@ -21,26 +21,30 @@ export function ThemeProvider({
   defaultTheme?: string;
   storageKey?: string;
 }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === 'undefined') {
-      return defaultTheme === 'dark' ? 'dark' : 'light';
-    }
+  const [theme, setTheme] = useState<Theme>('light');
+
+  useEffect(() => {
+    let initialTheme: Theme;
     try {
       const storedTheme = window.localStorage.getItem(storageKey) as Theme | null;
       if (storedTheme) {
-        return storedTheme;
+        initialTheme = storedTheme;
+      } else {
+        initialTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     } catch (e) {
+      initialTheme = defaultTheme === 'dark' ? 'dark' : 'light';
       console.error('Error reading theme from localStorage', e);
-      return defaultTheme === 'dark' ? 'dark' : 'light';
     }
-  });
+    setTheme(initialTheme);
+  }, [defaultTheme, storageKey]);
 
   useEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove('light', 'dark');
-    root.classList.add(theme);
+    if (theme) {
+      root.classList.add(theme);
+    }
     try {
         window.localStorage.setItem(storageKey, theme);
     } catch (e) {
