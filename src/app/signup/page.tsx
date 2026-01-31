@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {
-  Code2,
+  BoxSelect,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -17,10 +17,10 @@ import { Label } from "@/components/ui/label";
 export default function SignupPage() {
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-sm">
+      <Card className="w-full max-w-sm border-2">
       <CardHeader className="text-center">
             <Link href="/" className="mb-4 flex items-center justify-center gap-2">
-                <Code2 className="h-8 w-8 text-primary" />
+                <BoxSelect className="h-8 w-8 text-primary" />
                 <span className="text-2xl font-bold tracking-tight">Drag And Drop</span>
             </Link>
             <CardTitle className="text-2xl">Sign Up</CardTitle>

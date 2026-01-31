@@ -4,7 +4,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Drag And Drop',
+  title: 'Drag and Drop Website Builder',
   description: 'Visual Website Builder',
 };
 

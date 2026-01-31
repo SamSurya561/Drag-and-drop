@@ -1,21 +1,15 @@
-import { Header } from '@/components/builder/header';
-import { ComponentSidebar } from '@/components/builder/component-sidebar';
-import { Canvas } from '@/components/builder/canvas';
-import { PropertiesPanel } from '@/components/builder/properties-panel';
-import { BottomPanel } from '@/components/builder/bottom-panel';
+import { LandingHeader } from "@/components/landing/header";
+import { LandingHero } from "@/components/landing/hero";
+import { LandingLogos } from "@/components/landing/logos";
 
-export default function BuilderPage() {
+export default function LandingPage() {
   return (
-    <div className="flex h-screen w-full flex-col bg-muted/30 dark:bg-muted/10">
-      <Header />
-      <div className="flex flex-1 overflow-hidden">
-        <ComponentSidebar />
-        <main className="flex flex-1 flex-col overflow-x-hidden">
-          <Canvas />
-          <BottomPanel />
-        </main>
-        <PropertiesPanel />
-      </div>
+    <div className="flex min-h-screen w-full flex-col bg-background dark:bg-black">
+      <LandingHeader />
+      <main className="flex-1">
+        <LandingHero />
+        <LandingLogos />
+      </main>
     </div>
   );
 }

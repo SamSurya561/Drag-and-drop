@@ -34,7 +34,6 @@ export function ThemeProvider({
       }
     } catch (e) {
       initialTheme = defaultTheme === 'dark' ? 'dark' : 'light';
-      console.error('Error reading theme from localStorage', e);
     }
     setTheme(initialTheme);
   }, [defaultTheme, storageKey]);

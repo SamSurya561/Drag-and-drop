@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
-  Code2,
+  BoxSelect,
   ChevronDown,
   LogOut,
   Settings,
@@ -36,8 +36,8 @@ export function Header() {
 
   return (
     <header className="flex h-14 items-center gap-4 border-b bg-background px-4 lg:h-16 lg:px-6">
-      <Link href="/" className="flex items-center gap-2 font-semibold">
-        <Code2 className="h-6 w-6 text-primary" />
+      <Link href="/builder" className="flex items-center gap-2 font-semibold">
+        <BoxSelect className="h-6 w-6 text-primary" />
         <span className="hidden sm:inline-block">DragAndDrop</span>
       </Link>
       <div className="flex-1">
@@ -123,7 +123,7 @@ export function Header() {
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <LogOut className="mr-2 h-4 w-4" />
-              <Link href="/login">Log out</Link>
+              <Link href="/">Log out</Link>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
