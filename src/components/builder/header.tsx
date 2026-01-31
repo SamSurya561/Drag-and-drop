@@ -2,13 +2,15 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   BoxSelect,
-  ChevronDown,
-  LogOut,
-  Settings,
-  User,
-  Undo2,
-  Redo2,
+  Code,
   Download,
+  Eye,
+  LayoutTemplate,
+  LogOut,
+  Redo2,
+  Settings,
+  Undo2,
+  User,
 } from "lucide-react";
 import {
   Menubar,
@@ -30,50 +32,69 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-export function Header() {
+export function Header({ activeTab, setActiveTab }: { activeTab: string, setActiveTab: (tab: string) => void }) {
   const userAvatar = PlaceHolderImages.find((img) => img.id === "user-avatar");
 
   return (
-    <header className="flex h-14 items-center gap-4 border-b bg-background px-4 lg:h-16 lg:px-6">
-      <Link href="/builder" className="flex items-center gap-2 font-semibold">
-        <BoxSelect className="h-6 w-6 text-primary" />
-        <span className="hidden sm:inline-block">DragAndDrop</span>
-      </Link>
-      <div className="flex-1">
-        <div className="flex items-center gap-2">
-          <Menubar className="border-none bg-transparent shadow-none">
-            <MenubarMenu>
-              <MenubarTrigger>File</MenubarTrigger>
-              <MenubarContent>
-                <MenubarItem>New Project</MenubarItem>
-                <MenubarItem>Open Project</MenubarItem>
-                <MenubarSeparator />
-                <MenubarItem>Save</MenubarItem>
-                <MenubarItem>Save As...</MenubarItem>
-                <MenubarSeparator />
-                <MenubarItem>
-                  Export Code <Download className="ml-auto h-4 w-4" />
-                </MenubarItem>
-              </MenubarContent>
-            </MenubarMenu>
-            <MenubarMenu>
-              <MenubarTrigger>Edit</MenubarTrigger>
-              <MenubarContent>
-                <MenubarItem>Undo</MenubarItem>
-                <MenubarItem>Redo</MenubarItem>
-              </MenubarContent>
-            </MenubarMenu>
-            <MenubarMenu>
-              <MenubarTrigger>View</MenubarTrigger>
-              <MenubarContent>
-                <MenubarItem>Toggle UI</MenubarItem>
-                <MenubarItem>Toggle Grid</MenubarItem>
-              </MenubarContent>
-            </MenubarMenu>
-          </Menubar>
-        </div>
+    <header className="flex h-14 shrink-0 items-center gap-4 border-b bg-background px-4 lg:h-16 lg:px-6">
+      <div className="flex items-center gap-2">
+        <Link href="/builder" className="flex items-center gap-2 font-semibold">
+          <BoxSelect className="h-6 w-6 text-primary" />
+          <span className="">DragAndDrop</span>
+        </Link>
+        <Menubar className="rounded-none border-none bg-transparent p-0 shadow-none">
+          <MenubarMenu>
+            <MenubarTrigger className="px-2 py-1.5 text-sm font-medium">File</MenubarTrigger>
+            <MenubarContent>
+              <MenubarItem>New Project</MenubarItem>
+              <MenubarItem>Open Project</MenubarItem>
+              <MenubarSeparator />
+              <MenubarItem>Save</MenubarItem>
+              <MenubarItem>Save As...</MenubarItem>
+              <MenubarSeparator />
+              <MenubarItem>
+                Export Code <Download className="ml-auto h-4 w-4" />
+              </MenubarItem>
+            </MenubarContent>
+          </MenubarMenu>
+          <MenubarMenu>
+            <MenubarTrigger className="px-2 py-1.5 text-sm font-medium">Edit</MenubarTrigger>
+            <MenubarContent>
+              <MenubarItem>Undo</MenubarItem>
+              <MenubarItem>Redo</MenubarItem>
+            </MenubarContent>
+          </MenubarMenu>
+          <MenubarMenu>
+            <MenubarTrigger className="px-2 py-1.5 text-sm font-medium">View</MenubarTrigger>
+            <MenubarContent>
+              <MenubarItem>Toggle UI</MenubarItem>
+              <MenubarItem>Toggle Grid</MenubarItem>
+            </MenubarContent>
+          </MenubarMenu>
+        </Menubar>
       </div>
+
+      <div className="flex flex-1 justify-center items-center">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-auto">
+          <TabsList>
+            <TabsTrigger value="design" className="gap-2">
+              <LayoutTemplate />
+              Design
+            </TabsTrigger>
+            <TabsTrigger value="code" className="gap-2">
+              <Code />
+              Code
+            </TabsTrigger>
+            <TabsTrigger value="preview" className="gap-2">
+              <Eye />
+              Preview
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+      </div>
+
       <div className="flex items-center gap-2 md:gap-4">
         <div className="flex items-center gap-1">
             <Button variant="ghost" size="icon" className="h-8 w-8">
