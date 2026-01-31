@@ -47,8 +47,8 @@ export default function SignupPage() {
               <Label htmlFor="confirm-password">Confirm Password</Label>
               <Input id="confirm-password" type="password" required />
             </div>
-            <Button type="submit" className="w-full">
-              Create Account
+            <Button className="w-full" asChild>
+              <Link href="/builder">Create Account</Link>
             </Button>
           </div>
           <div className="mt-4 text-center text-sm">
