@@ -46,12 +46,14 @@ export function LandingFeatures() {
   };
 
   const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
+    hidden: { y: 20, opacity: 0, filter: 'blur(5px)' },
     visible: {
       y: 0,
       opacity: 1,
+      filter: 'blur(0px)',
       transition: {
         duration: 0.5,
+        ease: 'easeOut'
       },
     },
   };
@@ -61,19 +63,19 @@ export function LandingFeatures() {
       <div className="container">
         <div className="text-center">
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20, filter: 'blur(5px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
             className="text-3xl font-bold tracking-tight sm:text-4xl"
           >
             Everything you need to build your site
           </motion.h2>
           <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20, filter: 'blur(5px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
             className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground"
           >
             From idea to production, we've got you covered.

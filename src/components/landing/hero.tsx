@@ -6,24 +6,24 @@ import { motion } from 'framer-motion';
 
 export function LandingHero() {
   return (
-    <section className="relative w-full py-20 md:py-32 lg:py-40">
-      <div className="absolute inset-0 bg-background dark:bg-black">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.15),rgba(255,255,255,0))]"></div>
+    <section className="relative w-full overflow-hidden py-20 md:py-32 lg:py-40">
+      <div className="absolute inset-0 -z-10 h-full w-full bg-background">
+        <div className="animated-gradient absolute inset-0 -z-10"></div>
       </div>
       <div className="container relative z-10 flex flex-col items-center justify-center text-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          initial={{ opacity: 0, filter: 'blur(10px)', y: 20 }}
+          animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
         >
           <div className="inline-block rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground">
             Introducing our new AI-powered builder
           </div>
         </motion.div>
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          initial={{ opacity: 0, filter: 'blur(10px)', y: 20 }}
+          animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
           className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl"
         >
           Start your dream site.
@@ -31,9 +31,9 @@ export function LandingHero() {
           <span className="text-primary">With AI.</span>
         </motion.h1>
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          initial={{ opacity: 0, filter: 'blur(10px)', y: 20 }}
+          animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
           className="mt-6 max-w-2xl text-lg text-muted-foreground"
         >
           Build and deploy stunning websites with our intuitive drag-and-drop
@@ -41,9 +41,9 @@ export function LandingHero() {
           your workflow.
         </motion.p>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
+          initial={{ opacity: 0, filter: 'blur(10px)', y: 20 }}
+          animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+          transition={{ duration: 0.9, delay: 0.4, ease: 'easeOut' }}
           className="mt-8 flex flex-col items-center gap-4 sm:flex-row"
         >
           <Button size="lg" asChild>
